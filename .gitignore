@@ -1,0 +1,5 @@
+bin/
+obj/
+chain.json
+.vs/
+*.user
