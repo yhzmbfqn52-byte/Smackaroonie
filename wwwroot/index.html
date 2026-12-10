@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smackaroonie (SMK)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light; --navy: #102c3b; --blue: #173c50; --gold: #b3874c; --cream: #f5f1e7; --paper: #fffcf5; --ink: #203b42; --muted: #64736d; --line: #dedfd4; --red: #823d38; --green: #355b4c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; }
+  header { position: relative; overflow: hidden; color: #f8f2e3; background: var(--navy); }
+  header::before { content: ''; display: block; height: 8px; background: repeating-linear-gradient(90deg, #193e43 0 20px, #b08048 20px 23px, #723b3c 23px 34px, #183d4e 34px 53px, #c0a475 53px 55px); }
+  .header-inner { max-width: 1440px; margin: auto; padding: 24px 32px 38px; position: relative; z-index: 1; }
+  .topline { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .saltire { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(239,226,194,.45); border-radius: 50%; color: #f4e8d2; font-size: 29px; line-height: 1; }
+  .brand-name { font-family: Georgia, 'Palatino Linotype', serif; font-size: 20px; font-weight: bold; letter-spacing: .02em; }
+  .brand-caption, .eyebrow, .section-kicker { text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 700; }
+  .brand-caption { color: #c4cfc5; }
+  #valid { padding: 7px 12px; border: 1px solid rgba(226,233,218,.25); border-radius: 20px; font-size: 12px; font-weight: 600; }
+  #valid:empty { display: none; }
+  .hero { padding: 55px 0 6px; max-width: 660px; }
+  .eyebrow { color: #d1b480; }
+  h1 { margin: 10px 0 9px; font-family: Georgia, 'Palatino Linotype', serif; font-size: clamp(36px, 5vw, 58px); font-weight: normal; line-height: 1.05; letter-spacing: -.025em; }
+  h1 small { color: #d4bc91; font-size: .38em; white-space: nowrap; letter-spacing: 0; }
+  .tag { max-width: 480px; margin: 0; color: #d2ded7; font-size: 15px; }
+  .landscape { position: absolute; right: 0; bottom: 0; width: 57%; height: 85%; opacity: .65; pointer-events: none; }
+  .tartan { height: 13px; background-color: #25493f; background-image: repeating-linear-gradient(90deg, transparent 0 26px, rgba(174,132,81,.8) 26px 29px, transparent 29px 40px, rgba(102,46,46,.8) 40px 49px, transparent 49px 70px), repeating-linear-gradient(0deg, transparent 0 4px, rgba(221,199,153,.3) 4px 5px, transparent 5px 10px); }
+  #msg { max-width: 1440px; margin: auto; padding: 0 32px; min-height: 0; font-size: 13px; }
+  #msg:not(:empty) { padding-top: 16px; }
+  main { max-width: 1440px; margin: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; padding: 28px 32px 40px; }
+  section { min-width: 0; background: var(--paper); border: 1px solid #e1e2d8; border-radius: 8px; padding: 24px; box-shadow: 0 5px 20px rgba(29,52,47,.05); }
+  .manifesto { grid-column: 1 / -1; padding: 18px 24px; border-left: 3px solid var(--gold); background: #eaece1; }
+  .manifesto p { margin: 0; max-width: 90ch; }
+  .manifesto strong { color: var(--navy); }
+  .section-kicker { color: #9a774c; margin-bottom: 5px; }
+  h2 { margin: 0 0 18px; font-family: Georgia, 'Palatino Linotype', serif; font-size: 22px; font-weight: normal; color: var(--navy); line-height: 1.2; }
+  h2.subheading { margin: 26px 0 12px; padding-top: 19px; border-top: 1px solid var(--line); font-size: 19px; }
+  .section-description { margin: -10px 0 18px; color: var(--muted); font-size: 13px; }
+  .stats #info > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .stats #info > div span { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+  input, select, button { max-width: 100%; min-height: 38px; font: inherit; border-radius: 4px; }
+  input, select { padding: 8px 10px; border: 1px solid #c9d1c9; background: #fffefa; color: var(--ink); }
+  input::placeholder { color: #7a8980; }
+  button { padding: 8px 12px; border: 1px solid var(--blue); background: var(--blue); color: white; cursor: pointer; font-weight: 600; }
+  button:hover { filter: brightness(1.15); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #b88d50; outline-offset: 2px; }
+  button.danger { border-color: #cdb3a8; background: #f8efea; color: #713833; }
+  button.alt { border-color: var(--green); background: var(--green); }
+  .form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .form-row input, .form-row select { flex: 1 1 120px; min-width: 0; }
+  .arrow { color: #9a774c; }
+  table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 13px; }
+  td, th { text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .mono { font-family: Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
+  .ok { color: #2d7050; } .bad { color: #a23e38; }
+  header .ok { color: #b9e8c9; } header .bad { color: #ffb9ad; }
+  .block { border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 4px; padding: 14px 16px; margin-bottom: 10px; background: #f9f8f1; }
+  .block .mono { color: #63736d; }
+  .wide { grid-column: 1 / -1; }
+  footer { padding: 24px 32px 30px; text-align: center; color: #65756b; font-family: Georgia, 'Palatino Linotype', serif; font-style: italic; }
+  footer::before { content: '✣'; display: block; margin-bottom: 8px; color: var(--gold); font-size: 20px; font-style: normal; }
+  @media (max-width: 950px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    .header-inner { padding: 20px 20px 32px; }
+    .hero { padding-top: 44px; }
+    .landscape { width: 100%; opacity: .3; }
+    main { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; }
+    section { padding: 20px; }
+    #msg { padding-left: 20px; padding-right: 20px; }
+    .topline { align-items: flex-start; }
+    #valid { text-align: right; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <svg class="landscape" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 260 155 108 225 168 345 45 490 170 588 80 800 230V260Z" fill="#46645e"/>
+    <path d="M0 260 130 175 244 230 405 112 551 218 660 154 800 226V260Z" fill="#294f4b"/>
+    <path d="M0 260 150 220 310 250 470 190 630 238 800 200V260Z" fill="#1b403e"/>
+  </svg>
+  <div class="header-inner">
+    <div class="topline">
+      <div class="brand"><span class="saltire" aria-hidden="true">×</span><div><div class="brand-name">Smackaroonie</div><div class="brand-caption">A wee Scottish crypto satire</div></div></div>
+      <div id="valid" aria-live="polite"></div>
+    </div>
+    <div class="hero"><div class="eyebrow">A braw wee experiment in scepticism</div><h1>Mine the coins. Undermine the hype. <small>SMK</small></h1><p class="tag">A Scottish send-up of crypto hype and get-rich-quick promises. Explore how a blockchain works, minus the moon talk.</p></div>
+  </div>
+</header>
+<div class="tartan" aria-hidden="true"></div>
+<div id="msg" role="status"></div>
+<main>
+  <aside class="manifesto"><p><strong>Nae riches here.</strong> SMK is a fictional, worthless demo coin, not an investment. This toy ledger pokes fun at crypto hype and pyramid-style promises; a valid chain does not make a coin valuable or a scheme trustworthy. Never put real money into this experiment.</p></aside>
+  <section class="stats"><div class="section-kicker">The big picture</div><h2>The Clan Ledger</h2><p class="section-description">The numbers are real enough. The riches? Not so much.</p><div id="info"></div>
+    <div class="actions">
+    <button class="alt" onclick="act('/api/validate')">Check the chain</button>
+    <button class="danger" onclick="act('/api/tamper')">Meddle wi' history</button>
+    <button class="danger" onclick="if(confirm('Wipe the chain clean?'))act('/api/reset')">Start afresh</button>
+    </div>
+  </section>
+  <section><div class="section-kicker">Your wallets</div><h2>Sporrans</h2><p class="section-description">A wee place for your entirely fictional fortune.</p>
+    <div class="form-row"><input id="wname" aria-label="Wallet name" placeholder="Name o' yer sporran"> <button onclick="act('/api/wallets',{name:v('wname')})">Craft sporran</button></div>
+    <table id="wallets"></table>
+  </section>
+  <section><div class="section-kicker">Move &amp; mint</div><h2>Send Smackaroonies</h2><p class="section-description">Pass your pretend coins around the clan.</p>
+    <div class="form-row">
+      <select id="from" aria-label="Sender"></select><span class="arrow" aria-hidden="true">→</span>
+      <select id="to" aria-label="Recipient"></select>
+      <input id="amount" aria-label="Amount" type="number" min="0" step="any" placeholder="Amount">
+      <button onclick="act('/api/send',{from:v('from'),to:v('to'),amount:+v('amount')})">Sign &amp; send</button>
+    </div>
+    <h2 class="subheading">Dig the Quarry <small>(mine)</small></h2>
+    <p class="section-description">Mine a block, not a fortune.</p>
+    <div class="form-row"><select id="miner" aria-label="Miner"></select>
+    <button onclick="act('/api/mine',{miner:v('miner')})">Mine a block</button></div>
+    <h2 class="subheading">Awaitin' the next block</h2><div id="pending"></div>
+  </section>
+  <section class="wide"><div class="section-kicker">A history written in stone</div><h2>The Chain o' Blocks</h2><p class="section-description">The newest blocks appear first.</p><div id="chain"></div></section>
+</main>
+<footer>All the blockchain, none of the bankroll. · Satire and education, not financial advice.</footer>
+<script>
+const v = id => document.getElementById(id).value;
+const short = s => s.length > 14 ? s.slice(0, 8) + '…' + s.slice(-4) : s;
+let names = {};
+async function act(url, body) {
+  const msg = document.getElementById('msg'); msg.textContent = 'Working…';
+  const r = await fetch(url, body ? { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) }
+    : { method: url.includes('validate') ? 'GET' : 'POST' });
+  const d = await r.json().catch(() => ({}));
+  msg.innerHTML = r.ok ? (d.message ? `<span class="${d.valid ? 'ok':'bad'}">${d.message}</span>` : '<span class="ok">Done.</span>')
+                       : `<span class="bad">${d.error || 'Error'}</span>`;
+  refresh();
+}
+const who = a => names[a] || (a === 'SYSTEM' ? 'SYSTEM (new coins)' : short(a));
+async function refresh() {
+  const [info, wallets, chain, pending] = await Promise.all(['info','wallets','chain','pending'].map(p => fetch('/api/' + p).then(r => r.json())));
+  names = Object.fromEntries(wallets.map(w => [w.address, w.name]));
+  document.getElementById('valid').innerHTML = `<span class="${info.valid ? 'ok':'bad'}">${info.valid ? '✔ chain valid' : '✘ ' + info.message}</span>`;
+  document.getElementById('info').innerHTML = `
+    <div><span>Height</span><b>${info.height}</b></div>
+    <div><span>Supply</span><b>${info.supply} / ${info.maxSupply}</b></div>
+    <div><span>Next block reward</span><b>${info.nextReward} SMK</b></div>
+    <div><span>Halving every</span><b>${info.halvingInterval} blocks</b></div>
+    <div><span>Difficulty</span><b>${info.difficulty} leading zeros</b></div>
+    <div><span>Pending tx</span><b>${info.pending}</b></div>`;
+  document.getElementById('wallets').innerHTML = '<tr><th>Name</th><th>Address</th><th>Balance</th></tr>' +
+    wallets.map(w => `<tr><td>${w.name}</td><td class="mono" title="${w.address}">${short(w.address)}</td><td>${w.balance}</td></tr>`).join('');
+  const opts = wallets.map(w => `<option>${w.name}</option>`).join('');
+  for (const id of ['from','to','miner']) { const s = document.getElementById(id), cur = s.value; s.innerHTML = opts; if (cur) s.value = cur; }
+  document.getElementById('pending').innerHTML = pending.length ? pending.map(t => `<div class="mono">${who(t.from)} → ${who(t.to)}: ${t.amount}</div>`).join('') : '<i>none</i>';
+  document.getElementById('chain').innerHTML = chain.map(b => `<div class="block">
+    <b>Block #${b.index}</b> · nonce ${b.nonce} · ${new Date(b.timestamp / 1e4 - 62135596800000).toLocaleTimeString()}<br>
+    <span class="mono">hash ${b.hash}</span><br><span class="mono">prev ${b.previousHash}</span>
+    ${b.transactions.map(t => `<div>• ${who(t.from)} → ${who(t.to)}: <b>${t.amount}</b></div>`).join('')}</div>`).join('');
+}
+refresh();
+</script>
+</body>
+</html>
